@@ -208,3 +208,53 @@ offers:
     image_url: "https://m.media-amazon.com/images/I/61hQgg+kWtL._AC_UL640_FMwebp_QL65_.jpg"
     seller_name: "Amazon.com.br"
     sold_by_amazon: true
+
+  - external_id: "MLB69246167"
+    store_name: "Mercado Livre"
+    shipping_badge: "Full"
+    clean_title: "Booster Box Pokémon TCG: Caos Ascendente — Copag (36 Boosters)"
+    original_title: "Booster Box 36 pacotes - Display 216 Cartas Pokémon Caos Ascendente Copag Português"
+    game: "pokemon"
+    language: "pt-br"
+    product_type: "booster_box"
+    booster_count: 36
+    current_price: 388.97
+    old_price: 449.99
+    url: "https://www.mercadolivre.com.br/booster-box-36-pacotes-display-216-cartas-pokemon-caos-ascendente-copag-portugues/p/MLB69246167"
+    image_url: "https://http2.mlstatic.com/D_Q_NP_2X_962562-MLA112024689031_052026-E.webp"
+    seller_name: "Copag Oficial"
+    is_official_store: true
+    is_fulfillment: true
+
+  - external_id: "MLB75923111"
+    store_name: "Mercado Livre"
+    shipping_badge: "Full"
+    clean_title: "Booster Box Pokémon TCG: ME04 Caos Ascendente (36 Boosters)"
+    original_title: "Booster Box Pokémon Caos Ascendente com 36 Boosters Me04 Português"
+    game: "pokemon"
+    language: "pt-br"
+    product_type: "booster_box"
+    booster_count: 36
+    current_price: 405.85
+    old_price: 499.90
+    url: "https://www.mercadolivre.com.br/booster-box-pokemon-caos-ascendente-com-36-boosters-me04-portugues/p/MLB75923111"
+    image_url: "https://http2.mlstatic.com/D_Q_NP_2X_879154-MLA115307824431_072026-E.webp"
+    seller_name: "Copag"
+    is_fulfillment: true
+
+  - external_id: "MLB69735015"
+    store_name: "Mercado Livre"
+    shipping_badge: "Full"
+    clean_title: "Blister Quádruplo Pokémon TCG: ME04 Caos Ascendente — Toxel (4 Boosters)"
+    original_title: "Pokémon ME04 Caos Ascendente Blister Quádruplo Toxel 4 Boosters copag"
+    game: "pokemon"
+    language: "pt-br"
+    product_type: "single_pack"
+    booster_count: 4
+    current_price: 38.99
+    old_price: 55.99
+    url: "https://www.mercadolivre.com.br/pokemon-me04-caos-ascendente-blister-quadruplo-toxel-4-boosters-copag/p/MLB69735015"
+    image_url: "https://http2.mlstatic.com/D_Q_NP_2X_861056-MLA116069207296_092026-E.webp"
+    seller_name: "Copag Oficial"
+    is_official_store: true
+    is_fulfillment: true

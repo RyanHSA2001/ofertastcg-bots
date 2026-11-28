@@ -44,7 +44,7 @@ def test_curated_catalog_passes_all_filters_cleanly(tmp_path: Path) -> None:
     assert summary.rejected == 0
 
     for item in connector.fetch():
-        assert "/dp/" in item.url
+        assert "/dp/" in item.url or "/p/MLB" in item.url or "produto.mercadolivre.com.br/MLB" in item.url
         assert item.image_url and item.image_url.startswith("https://")
 
 
