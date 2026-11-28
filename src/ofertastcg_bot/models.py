@@ -90,8 +90,12 @@ class PipelineSummary(BaseModel):
     fetched: int = 0
     accepted: int = 0
     rejected: int = 0
+    filtered_anti_junk: int = 0
+    filtered_no_deal: int = 0
+    filtered_untrusted: int = 0
     created: int = 0
     updated: int = 0
     deactivated: int = 0
     dry_run: bool = False
+    blocked: bool = False
     rejection_reasons: dict[str, int] = Field(default_factory=dict)

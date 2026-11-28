@@ -29,6 +29,13 @@ def evaluate_seller_trust(
         if cfg.get("trusted_by_default", True):
             return FilterDecision(passed=True, reason="trusted:curated")
 
+    if source == "ml_scraper":
+        if seller.reputation_level and seller.reputation_level.lower() in {"1_red", "2_orange"}:
+            return FilterDecision(passed=False, reason=f"untrusted:ml_bad_reputation_{seller.reputation_level}")
+        if seller.is_official_store or seller.is_fulfillment or listing.shipping_badge in {"Full", "Frete grátis", "Loja Oficial"}:
+            return FilterDecision(passed=True, reason="trusted:ml_scraper_verified")
+        return FilterDecision(passed=True, reason="trusted:ml_scraper_catalog")
+
     if "mercado livre" in store or source == "mercadolivre":
         cfg = trusted_config.get("mercadolivre", {})
         whitelist = _norm_names(cfg.get("trusted_seller_names"))

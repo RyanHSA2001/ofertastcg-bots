@@ -18,16 +18,35 @@ def _env_bool(name: str, default: bool = False) -> bool:
     return raw.strip().lower() in {"1", "true", "yes", "on"}
 
 
+def _resolve_api_base_url() -> str:
+    """Resolve base URL from API_BASE_URL or BOT_API_URL (stripping /api/bot/ingest)."""
+    explicit_base = os.getenv("API_BASE_URL", "").strip()
+    if explicit_base:
+        return explicit_base.rstrip("/")
+
+    bot_api_url = os.getenv("BOT_API_URL", "").strip()
+    if bot_api_url:
+        cleaned = bot_api_url.rstrip("/")
+        suffix = "/api/bot/ingest"
+        if cleaned.endswith(suffix):
+            return cleaned[: -len(suffix)]
+        return cleaned
+
+    return "https://ofertastcg.com.br"
+
+
 class Settings(BaseModel):
-    """Runtime settings for connectors, filters, and API synchronization."""
+    """Runtime settings for connectors, filters, normalizer, and API synchronization."""
 
     base_dir: Path
     api_base_url: str
     bot_api_key: str
     enable_curated: bool = True
+    enable_ml_scraper: bool = True
     enable_mercadolivre: bool = False
     enable_shopee: bool = False
 
+    ml_affiliate_tag: str = "antonioryan20230802183657"
     ml_client_id: str = ""
     ml_client_secret: str = ""
     ml_refresh_token: str = ""
@@ -39,6 +58,10 @@ class Settings(BaseModel):
     shopee_secret: str = ""
 
     amazon_associate_tag: str = ""
+
+    llm_api_url: str = ""
+    llm_api_key: str = ""
+    llm_model: str = "gpt-4o-mini"
 
     bot_state_db: Path
     log_level: str = "INFO"
@@ -67,23 +90,32 @@ def load_settings(base_dir: Path | None = None) -> Settings:
     curated_raw = _read_yaml(config_dir / "curated_offers.yaml")
 
     state_db_raw = os.getenv("BOT_STATE_DB", str(root / "data" / "bot_state.db"))
+    ml_tag_env = os.getenv("ML_AFFILIATE_TAG")
+    ml_tag = ml_tag_env.strip() if ml_tag_env is not None else "antonioryan20230802183657"
+    ml_word_env = os.getenv("ML_AFFILIATE_MATT_WORD")
+    ml_word = ml_word_env.strip() if ml_word_env is not None else ml_tag
 
     return Settings(
         base_dir=root,
-        api_base_url=os.getenv("API_BASE_URL", "https://ofertastcg.com.br").rstrip("/"),
+        api_base_url=_resolve_api_base_url(),
         bot_api_key=os.getenv("BOT_API_KEY", "").strip(),
         enable_curated=_env_bool("ENABLE_CURATED", True),
+        enable_ml_scraper=_env_bool("ENABLE_ML_SCRAPER", True),
         enable_mercadolivre=_env_bool("ENABLE_MERCADOLIVRE", False),
         enable_shopee=_env_bool("ENABLE_SHOPEE", False),
+        ml_affiliate_tag=ml_tag,
         ml_client_id=os.getenv("ML_CLIENT_ID", "").strip(),
         ml_client_secret=os.getenv("ML_CLIENT_SECRET", "").strip(),
         ml_refresh_token=os.getenv("ML_REFRESH_TOKEN", "").strip(),
         ml_access_token=os.getenv("ML_ACCESS_TOKEN", "").strip(),
         ml_affiliate_matt_tool=os.getenv("ML_AFFILIATE_MATT_TOOL", "").strip(),
-        ml_affiliate_matt_word=os.getenv("ML_AFFILIATE_MATT_WORD", "").strip(),
+        ml_affiliate_matt_word=ml_word,
         shopee_app_id=os.getenv("SHOPEE_APP_ID", "").strip(),
         shopee_secret=os.getenv("SHOPEE_SECRET", "").strip(),
         amazon_associate_tag=os.getenv("AMAZON_ASSOCIATE_TAG", "").strip(),
+        llm_api_url=os.getenv("LLM_API_URL", "").strip(),
+        llm_api_key=os.getenv("LLM_API_KEY", "").strip(),
+        llm_model=os.getenv("LLM_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini",
         bot_state_db=Path(state_db_raw),
         log_level=os.getenv("LOG_LEVEL", "INFO").strip().upper(),
         trusted_sellers=trusted_sellers,

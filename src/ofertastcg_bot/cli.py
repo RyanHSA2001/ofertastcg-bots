@@ -1,14 +1,18 @@
-"""Command-line interface for running OfertasTCG bot connectors."""
+"""Command-line interface and APScheduler worker for OfertasTCG bots."""
 
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 import logging
 import sys
-import time
+
+from apscheduler.schedulers.blocking import BlockingScheduler
+from apscheduler.triggers.interval import IntervalTrigger
 
 from ofertastcg_bot.config import Settings, load_settings
 from ofertastcg_bot.pipeline import deactivate_source, run_connector
+from ofertastcg_bot.scraper.ml_scraper import MercadoLivreScraperConnector
 from ofertastcg_bot.stores.base import StoreConnector
 from ofertastcg_bot.stores.curated import CuratedConnector
 from ofertastcg_bot.stores.mercadolivre import MercadoLivreConnector
@@ -26,6 +30,7 @@ def _build_connectors(
 ) -> list[StoreConnector]:
     available: dict[str, tuple[bool, StoreConnector]] = {
         "curated": (settings.enable_curated, CuratedConnector(settings)),
+        "ml_scraper": (settings.enable_ml_scraper, MercadoLivreScraperConnector(settings)),
         "mercadolivre": (settings.enable_mercadolivre, MercadoLivreConnector(settings, state_store)),
         "shopee": (settings.enable_shopee, ShopeeAffiliateConnector(settings)),
     }
@@ -60,18 +65,22 @@ def run_once(
                 dry_run=dry_run,
             )
             logger.info(
-                "[%s] fetched=%d accepted=%d rejected=%d created=%d updated=%d deactivated=%d dry_run=%s",
+                "[%s] raspados=%d | aprovados=%d | rejeitados=%d (falsos/lixo=%d, sem_desconto=%d, confianca=%d) | inseridos=%d | atualizados=%d | desativados=%d | bloqueado=%s | dry_run=%s",
                 summary.source_key,
                 summary.fetched,
                 summary.accepted,
                 summary.rejected,
+                summary.filtered_anti_junk,
+                summary.filtered_no_deal,
+                summary.filtered_untrusted,
                 summary.created,
                 summary.updated,
                 summary.deactivated,
+                summary.blocked,
                 summary.dry_run,
             )
             if summary.rejection_reasons:
-                logger.info("[%s] motivos de rejeição: %s", summary.source_key, summary.rejection_reasons)
+                logger.info("[%s] detalhes rejeição: %s", summary.source_key, summary.rejection_reasons)
         except Exception as exc:
             had_errors = True
             logger.exception("Falha ao executar conector '%s': %s", connector.source_key, exc)
@@ -83,7 +92,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="OfertasTCG Bot Runner")
     parser.add_argument(
         "--store",
-        choices=["all", "curated", "mercadolivre", "shopee"],
+        choices=["all", "curated", "ml_scraper", "mercadolivre", "shopee"],
         default="all",
         help="Conector específico para executar (padrão: all habilitados no .env).",
     )
@@ -94,13 +103,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--deactivate-source",
-        choices=["curated", "mercadolivre", "shopee"],
+        choices=["curated", "ml_scraper", "mercadolivre", "shopee"],
         help="Desativa todas as ofertas ativas rastreadas de uma fonte específica.",
     )
     parser.add_argument(
         "--daemon",
         action="store_true",
-        help="Executa continuamente no intervalo definido.",
+        help="Executa continuamente usando APScheduler no intervalo definido.",
     )
     parser.add_argument(
         "--interval-minutes",
@@ -126,11 +135,24 @@ def main(argv: list[str] | None = None) -> int:
     if not args.daemon:
         return run_once(args.store, args.dry_run, settings)
 
-    interval_sec = max(60, args.interval_minutes * 60)
-    logger.info("Iniciando daemon do OfertasTCG a cada %d min...", args.interval_minutes)
-    while True:
-        run_once(args.store, args.dry_run, settings)
-        time.sleep(interval_sec)
+    interval_minutes = max(1, args.interval_minutes)
+    logger.info("Iniciando worker APScheduler do OfertasTCG (intervalo: %d min)...", interval_minutes)
+
+    scheduler = BlockingScheduler()
+    scheduler.add_job(
+        run_once,
+        trigger=IntervalTrigger(minutes=interval_minutes),
+        args=[args.store, args.dry_run, settings],
+        id="ofertastcg_worker",
+        max_instances=1,
+        coalesce=True,
+        next_run_time=datetime.now(),
+    )
+    try:
+        scheduler.start()
+    except (KeyboardInterrupt, SystemExit):
+        logger.info("Worker APScheduler encerrado.")
+    return 0
 
 
 if __name__ == "__main__":

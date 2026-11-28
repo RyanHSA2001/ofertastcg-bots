@@ -1,14 +1,41 @@
 anti_junk_patterns:
-  - '\blotes?\s+(de|com)?\s*\d+\s*cartas?\b'
+  - '\blotes?\s*(de|com)?\s*\d+\s*cartas?\b'
   - '\b\d+\s*cartas?\s*(aleat[oó]rias?|sortidas?|repetidas?)\b'
+  - '\bsem\s+repetidas?\b'
   - '\bcartas?\s*(aleat[oó]rias?|sortidas?|avulsas?)\b'
   - '\bcarta\s+avulsa\b'
-  - '\b(proxy|proxies|r[eé]plica|fanmade|fan\s*made|falsa|falsificada|customizada)\b'
+  - '\b(proxy|proxies|r[eé]plica|fanmade|fan\s*made|falsa|falsificada|customizada|personalizada)\b'
+  - '\b(dourada|prateada|metalizada|carta\s+de\s+ouro)\b'
   - '\b(usad[oa]s?|reembalad[oa]s?|sem\s*lacre|abert[oa]s?|sem\s*caixa)\b'
   - '\b(origami|pel[uú]cia|camiseta|caneca|p[oô]ster|chaveiro|adesivo)\b'
 
 min_discount_percent: 3
 max_discount_percent: 75
+
+min_price_by_type:
+  booster_box: 120.0
+  etb: 140.0
+
+scraper_deal_rules:
+  min_real_discount_percent: 15
+  max_discount_percent: 75
+  opportunity_price_per_unit:
+    pokemon:
+      pt-br: 11.50
+      en: 22.0
+      jp: 18.0
+    magic:
+      pt-br: 26.0
+      en: 28.0
+    yugioh:
+      pt-br: 22.0
+      en: 26.0
+    onepiece:
+      en: 35.0
+      jp: 18.0
+    accessories:
+      en: 0.95
+      pt-br: 0.95
 
 max_price_per_unit:
   pokemon:
@@ -52,3 +79,27 @@ search_queries:
   accessories:
     - "sleeves dragon shield matte 100"
     - "deck box ultimate guard boulder"
+
+ml_scraper_queries:
+  pokemon:
+    - "booster box pokemon tcg"
+    - "elite trainer box pokemon tcg"
+    - "triple pack pokemon copag"
+    - "quad pack pokemon copag"
+    - "lata pokemon tcg copag"
+  magic:
+    - "deck commander magic the gathering"
+    - "bundle magic the gathering"
+    - "collector booster magic the gathering"
+    - "play booster magic the gathering"
+  onepiece:
+    - "booster box one piece card game"
+    - "starter deck one piece card game"
+  yugioh:
+    - "booster box yugioh"
+    - "deck estrutural yugioh"
+    - "lata yugioh konami"
+  accessories:
+    - "sleeves dragon shield"
+    - "fichario side loading tcg"
+    - "deck box tcg"

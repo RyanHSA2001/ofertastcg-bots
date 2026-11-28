@@ -1,4 +1,4 @@
-"""End-to-end filtering, classification, scoring, and sync pipeline."""
+"""End-to-end filtering, classification, normalization, scoring, and sync pipeline."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import logging
 from collections import Counter
 
 from ofertastcg_bot.affiliate.link_builder import build_affiliate_url
+from ofertastcg_bot.classifier.normalizer import normalize_offer
 from ofertastcg_bot.classifier.tcg_classifier import classify_listing
 from ofertastcg_bot.config import Settings
 from ofertastcg_bot.filters.anti_junk import evaluate_anti_junk
@@ -23,7 +24,7 @@ def process_listings(
     listings: list[RawListing],
     settings: Settings,
 ) -> tuple[list[IngestItem], Counter[str]]:
-    """Run anti-junk, trust guard, TCG classifier, deal scorer, and link builder."""
+    """Run anti-junk, trust guard, TCG classifier, normalizer, deal scorer, and link builder."""
     anti_junk_patterns = settings.tcg_rules.get("anti_junk_patterns")
     accepted: list[IngestItem] = []
     reasons: Counter[str] = Counter()
@@ -46,6 +47,8 @@ def process_listings(
             reasons["unclassified_non_tcg"] += 1
             logger.debug("Rejeitado (não TCG): %s [%s]", listing.title, listing.external_id)
             continue
+
+        classified = normalize_offer(listing, classified, settings)
 
         deal_decision = evaluate_deal_quality(listing, classified, settings.tcg_rules)
         if not deal_decision.passed:
@@ -82,6 +85,20 @@ def process_listings(
     return accepted, reasons
 
 
+def _bucket_rejections(reasons: Counter[str]) -> tuple[int, int, int]:
+    anti_junk = 0
+    no_deal = 0
+    untrusted = 0
+    for reason, count in reasons.items():
+        if reason.startswith(("anti_junk:", "condition_not_new:", "suspicious_low_price:", "unclassified_")):
+            anti_junk += count
+        elif reason.startswith("untrusted:"):
+            untrusted += count
+        else:
+            no_deal += count
+    return anti_junk, no_deal, untrusted
+
+
 def run_connector(
     connector: StoreConnector,
     settings: Settings,
@@ -91,7 +108,9 @@ def run_connector(
 ) -> PipelineSummary:
     """Execute fetch -> filter -> sync -> stale deactivation for a single connector."""
     listings = connector.fetch()
+    was_blocked = bool(getattr(connector, "last_fetch_blocked", False))
     accepted, reasons = process_listings(listings, settings)
+    anti_junk_cnt, no_deal_cnt, untrusted_cnt = _bucket_rejections(reasons)
 
     summary = PipelineSummary(
         source_key=connector.source_key,
@@ -99,7 +118,11 @@ def run_connector(
         fetched=len(listings),
         accepted=len(accepted),
         rejected=len(listings) - len(accepted),
+        filtered_anti_junk=anti_junk_cnt,
+        filtered_no_deal=no_deal_cnt,
+        filtered_untrusted=untrusted_cnt,
         dry_run=dry_run,
+        blocked=was_blocked and len(accepted) == 0,
         rejection_reasons=dict(reasons),
     )
 
@@ -118,6 +141,13 @@ def run_connector(
 
     if api_client is None:
         raise ValueError("api_client é obrigatório quando dry_run=False.")
+
+    if summary.blocked:
+        logger.warning(
+            "[%s] Coleta bloqueada por verificação/anti-bot; mantendo anúncios ativos sem desativar.",
+            connector.source_key,
+        )
+        return summary
 
     ingest_stats = api_client.ingest_offers(accepted)
     summary.created = ingest_stats["created"]

@@ -8,7 +8,7 @@ from typing import Optional
 from ofertastcg_bot.models import ClassifiedOffer, GameKey, LangKey, ProductTypeKey, RawListing
 
 _ACCESSORY_PATTERNS = re.compile(
-    r"\b(dragon\s*shield|ultimate\s*guard|ultra\s*pro|kmc|katana|sleeves?|shield|fich[aá]rio|binder|deck\s*box|boulder|playmat|toploader|protetor(es)?\s+de\s+cartas?)\b",
+    r"\b(dragon\s*shield|ultimate\s*guard|ultra\s*pro|kmc|katana|sleeves?|shield|fich[aá]rio|side\s*loading|binder|deck\s*box|boulder|playmat|toploader|protetor(es)?\s+de\s+cartas?)\b",
     re.IGNORECASE,
 )
 _POKEMON_PATTERNS = re.compile(
@@ -139,6 +139,13 @@ def extract_unit_count(
         qty = int(match.group(1))
         if 1 <= qty <= 500:
             return qty
+
+    if re.search(r"\btriple\s*pack\b", text, re.IGNORECASE):
+        return 3
+    if re.search(r"\bquad\s*pack\b", text, re.IGNORECASE):
+        return 4
+    if re.search(r"\b(lata|tin)\b", text, re.IGNORECASE) and product_type == "single_pack":
+        return 4
 
     if product_type == "booster_box":
         if game == "pokemon":
