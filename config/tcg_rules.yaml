@@ -7,7 +7,7 @@ anti_junk_patterns:
   - '\b(usad[oa]s?|reembalad[oa]s?|sem\s*lacre|abert[oa]s?|sem\s*caixa)\b'
   - '\b(origami|pel[uú]cia|camiseta|caneca|p[oô]ster|chaveiro|adesivo)\b'
 
-min_discount_percent: 5
+min_discount_percent: 3
 max_discount_percent: 75
 
 max_price_per_unit:
@@ -27,10 +27,10 @@ max_price_per_unit:
     deck: 2.5
     single_pack: 35.0
   onepiece:
-    booster_box: 38.0
-    etb: 50.0
-    deck: 3.0
-    single_pack: 40.0
+    booster_box: 50.0
+    etb: 55.0
+    deck: 4.0
+    single_pack: 45.0
   accessories:
     accessory: 1.5
 

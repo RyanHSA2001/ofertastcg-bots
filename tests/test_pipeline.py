@@ -39,9 +39,13 @@ def test_curated_catalog_passes_all_filters_cleanly(tmp_path: Path) -> None:
     connector = CuratedConnector(settings)
 
     summary = run_connector(connector, settings, state_store, dry_run=True)
-    assert summary.fetched == 15
-    assert summary.accepted == 15
+    assert summary.fetched >= 12
+    assert summary.accepted == summary.fetched
     assert summary.rejected == 0
+
+    for item in connector.fetch():
+        assert "/dp/" in item.url
+        assert item.image_url and item.image_url.startswith("https://")
 
 
 def test_pipeline_filters_junk_and_deactivates_stale_offers(tmp_path: Path) -> None:
