@@ -59,7 +59,7 @@ _SINGLE_PACK_PATTERNS = re.compile(
 )
 
 _COUNT_PATTERN = re.compile(
-    r"\b(\d{1,3})\s*(boosters?|pacotes?|packs?|sleeves?|protetores?|cartas?|unidades?|un\.?)\b",
+    r"(?<![-#A-Za-z0-9])(\d{1,3})\s*(?!booster\s+box\b)(boosters?|pacotes?|packs?|sleeves?|protetores?|cartas?|unidades?|un\.?)\b",
     re.IGNORECASE,
 )
 
