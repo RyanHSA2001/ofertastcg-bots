@@ -9,6 +9,8 @@ def _base_settings(**overrides) -> Settings:
         "base_dir": Path("."),
         "api_base_url": "https://ofertastcg.com.br",
         "bot_api_key": "test-key",
+        "ml_affiliate_tag": "",
+        "ml_affiliate_matt_word": "",
         "bot_state_db": Path("data/test.db"),
     }
     data.update(overrides)
@@ -37,7 +39,7 @@ def test_appends_affiliate_params_when_configured() -> None:
     ml = build_affiliate_url("Mercado Livre", "https://www.mercadolivre.com.br/item?foo=bar", settings=s)
     assert "matt_tool=123456" in ml
     assert "matt_word=ofertastcg" in ml
-    assert "foo=bar" in ml
+    assert "foo=bar" not in ml
 
 
 def test_prefers_native_offer_link_from_shopee() -> None:
