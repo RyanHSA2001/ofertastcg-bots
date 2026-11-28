@@ -1,0 +1,1 @@
+"""Affiliate link transformation helpers."""

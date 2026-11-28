@@ -1,0 +1,54 @@
+anti_junk_patterns:
+  - '\blotes?\s+(de|com)?\s*\d+\s*cartas?\b'
+  - '\b\d+\s*cartas?\s*(aleat[oó]rias?|sortidas?|repetidas?)\b'
+  - '\bcartas?\s*(aleat[oó]rias?|sortidas?|avulsas?)\b'
+  - '\bcarta\s+avulsa\b'
+  - '\b(proxy|proxies|r[eé]plica|fanmade|fan\s*made|falsa|falsificada|customizada)\b'
+  - '\b(usad[oa]s?|reembalad[oa]s?|sem\s*lacre|abert[oa]s?|sem\s*caixa)\b'
+  - '\b(origami|pel[uú]cia|camiseta|caneca|p[oô]ster|chaveiro|adesivo)\b'
+
+min_discount_percent: 5
+max_discount_percent: 75
+
+max_price_per_unit:
+  pokemon:
+    booster_box: 22.0
+    etb: 55.0
+    deck: 2.5
+    single_pack: 25.0
+  magic:
+    booster_box: 45.0
+    etb: 55.0
+    deck: 4.5
+    single_pack: 48.0
+  yugioh:
+    booster_box: 35.0
+    etb: 48.0
+    deck: 2.5
+    single_pack: 35.0
+  onepiece:
+    booster_box: 38.0
+    etb: 50.0
+    deck: 3.0
+    single_pack: 40.0
+  accessories:
+    accessory: 1.5
+
+search_queries:
+  pokemon:
+    - "booster box pokemon tcg copag lacrado"
+    - "elite trainer box pokemon tcg"
+    - "booster box pokemon japones"
+  magic:
+    - "play booster box magic the gathering"
+    - "deck commander magic the gathering"
+    - "bundle magic the gathering"
+  yugioh:
+    - "booster box yugioh lacrado"
+    - "deck estrutural yugioh"
+  onepiece:
+    - "booster box one piece card game"
+    - "starter deck one piece card game"
+  accessories:
+    - "sleeves dragon shield matte 100"
+    - "deck box ultimate guard boulder"

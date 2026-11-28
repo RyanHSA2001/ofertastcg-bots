@@ -1,0 +1,47 @@
+mercadolivre:
+  allow_official_stores: true
+  allowed_power_seller_statuses:
+    - platinum
+    - gold
+  require_green_reputation: true
+  require_new_condition: true
+  prefer_fulfillment: true
+  trusted_seller_names:
+    - Copag
+    - Copag Oficial
+    - Devir
+    - Galápagos
+    - LigaMagic
+    - Epic Game
+    - Bazar de Bagdá
+    - Domain Games
+    - Playground Games
+    - CHQ Games
+    - Meruru
+
+shopee:
+  allow_mall_official: true
+  allow_preferred: true
+  min_rating: 4.8
+  min_sales: 50
+  trusted_shop_names:
+    - Copag Oficial
+    - Devir Brasil
+    - Galápagos Jogos
+    - Epic Game Store
+    - Bazar de Bagdá
+    - Domain Games
+    - Playground Games
+    - Dragon Shield Brasil
+
+amazon:
+  allow_sold_by_amazon: true
+  allow_fba_prime: true
+  trusted_seller_names:
+    - Amazon.com.br
+    - Copag
+    - Devir Brasil
+    - Galápagos Jogos
+
+curated:
+  trusted_by_default: true

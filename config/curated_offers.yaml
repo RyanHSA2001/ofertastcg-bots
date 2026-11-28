@@ -1,0 +1,249 @@
+offers:
+  - external_id: "CUR-PKM-SV08-BOX"
+    store_name: "Mercado Livre"
+    shipping_badge: "Full"
+    clean_title: "Booster Box Pokémon TCG: Escarlate e Violeta — Fagulhas Impetuosas (36 Boosters)"
+    original_title: "Copag Pokémon Estampas Ilustradas Display 36 Boosters Escarlate e Violeta 8 Fagulhas Impetuosas PT-BR"
+    game: "pokemon"
+    language: "pt-br"
+    product_type: "booster_box"
+    booster_count: 36
+    current_price: 289.90
+    old_price: 399.90
+    url: "https://lista.mercadolivre.com.br/booster-box-pokemon-fagulhas-impetuosas"
+    seller_name: "Copag Oficial"
+    is_official_store: true
+    is_fulfillment: true
+
+  - external_id: "CUR-PKM-SV09-BOX"
+    store_name: "Shopee"
+    shipping_badge: "Oficial"
+    clean_title: "Booster Box Pokémon TCG: Escarlate e Violeta — Amigos de Jornada (36 Boosters)"
+    original_title: "Copag Pokémon TCG Display 36 Boosters Escarlate e Violeta Amigos de Jornada PT-BR Lacrado"
+    game: "pokemon"
+    language: "pt-br"
+    product_type: "booster_box"
+    booster_count: 36
+    current_price: 299.90
+    old_price: 419.90
+    url: "https://shopee.com.br/search?keyword=booster%20box%20pokemon%20amigos%20de%20jornada"
+    seller_name: "Copag Oficial"
+    is_official_store: true
+
+  - external_id: "CUR-PKM-PRE-ETB"
+    store_name: "Mercado Livre"
+    shipping_badge: "Full"
+    clean_title: "Elite Trainer Box Pokémon TCG: Evoluções Prismáticas (9 Boosters)"
+    original_title: "Coleção Treinador Avançado Pokémon TCG Evoluções Prismáticas Copag 9 Boosters PT-BR"
+    game: "pokemon"
+    language: "pt-br"
+    product_type: "etb"
+    booster_count: 9
+    current_price: 329.90
+    old_price: 429.90
+    url: "https://lista.mercadolivre.com.br/elite-trainer-box-pokemon-evolucoes-prismaticas"
+    seller_name: "Epic Game"
+    power_seller_status: "platinum"
+    reputation_level: "5_green"
+    is_fulfillment: true
+
+  - external_id: "CUR-PKM-SV8A-JP"
+    store_name: "Shopee"
+    shipping_badge: "Indicado"
+    clean_title: "Booster Box Pokémon TCG: Terastal Festival ex SV8a Japonês (10 Boosters)"
+    original_title: "Pokemon Card Game Scarlet & Violet High Class Pack Terastal Festival ex sv8a Booster Box JP"
+    game: "pokemon"
+    language: "jp"
+    product_type: "booster_box"
+    booster_count: 10
+    current_price: 214.90
+    old_price: 299.90
+    url: "https://shopee.com.br/search?keyword=pokemon%20terastal%20festival%20sv8a%20booster%20box"
+    seller_name: "Playground Games"
+    is_preferred: true
+    rating: 4.9
+    sales: 320
+
+  - external_id: "CUR-MTG-FDN-PLAY"
+    store_name: "Mercado Livre"
+    shipping_badge: "Full"
+    clean_title: "Play Booster Box Magic: The Gathering — Foundations Inglês (36 Boosters)"
+    original_title: "Magic The Gathering Foundations Play Booster Box Display 36 Boosters Wizards English Lacrado"
+    game: "magic"
+    language: "en"
+    product_type: "booster_box"
+    booster_count: 36
+    current_price: 789.90
+    old_price: 999.90
+    url: "https://lista.mercadolivre.com.br/play-booster-box-magic-foundations"
+    seller_name: "Bazar de Bagdá"
+    power_seller_status: "platinum"
+    reputation_level: "5_green"
+    is_fulfillment: true
+
+  - external_id: "CUR-MTG-DSK-CMD"
+    store_name: "Mercado Livre"
+    shipping_badge: "Full"
+    clean_title: "Deck Commander Magic: The Gathering — Duskmourn: House of Horror (100 Cartas)"
+    original_title: "Magic The Gathering Duskmourn Commander Deck English 100 Cartas Lacrado"
+    game: "magic"
+    language: "en"
+    product_type: "deck"
+    booster_count: 100
+    current_price: 269.90
+    old_price: 349.90
+    url: "https://lista.mercadolivre.com.br/deck-commander-magic-duskmourn"
+    seller_name: "LigaMagic"
+    power_seller_status: "platinum"
+    reputation_level: "5_green"
+    is_fulfillment: true
+
+  - external_id: "CUR-MTG-BLB-BUNDLE"
+    store_name: "Shopee"
+    shipping_badge: "Indicado"
+    clean_title: "Bundle Magic: The Gathering — Bloomburrow Inglês (9 Boosters)"
+    original_title: "Magic The Gathering Bloomburrow Bundle Box 9 Play Boosters English"
+    game: "magic"
+    language: "en"
+    product_type: "etb"
+    booster_count: 9
+    current_price: 289.90
+    old_price: 379.90
+    url: "https://shopee.com.br/search?keyword=magic%20bloomburrow%20bundle"
+    seller_name: "Domain Games"
+    is_preferred: true
+    rating: 4.9
+    sales: 180
+
+  - external_id: "CUR-YGO-RA03-BOX"
+    store_name: "Mercado Livre"
+    shipping_badge: "Full"
+    clean_title: "Booster Box Yu-Gi-Oh! Coleção de Raridades 25º Aniversário: Bonanza (24 Boosters)"
+    original_title: "Yu-Gi-Oh! TCG 25th Anniversary Rarity Collection Bonanza Box 24 Boosters PT-BR Devir"
+    game: "yugioh"
+    language: "pt-br"
+    product_type: "booster_box"
+    booster_count: 24
+    current_price: 499.90
+    old_price: 649.90
+    url: "https://lista.mercadolivre.com.br/yugioh-rarity-collection-bonanza-box"
+    seller_name: "Devir"
+    is_official_store: true
+    is_fulfillment: true
+
+  - external_id: "CUR-YGO-SDWD-DECK"
+    store_name: "Shopee"
+    shipping_badge: "Oficial"
+    clean_title: "Deck Estrutural Yu-Gi-Oh! Destino dos Dragões Brancos (50 Cartas)"
+    original_title: "Yu-Gi-Oh! TCG Deck Estrutural Destino dos Dragões Brancos PT-BR Devir Konami 50 Cartas"
+    game: "yugioh"
+    language: "pt-br"
+    product_type: "deck"
+    booster_count: 50
+    current_price: 69.90
+    old_price: 94.90
+    url: "https://shopee.com.br/search?keyword=deck%20estrutural%20yugioh%20dragoes%20brancos"
+    seller_name: "Devir Brasil"
+    is_official_store: true
+
+  - external_id: "CUR-YGO-QCAC-JP"
+    store_name: "Shopee"
+    shipping_badge: "Indicado"
+    clean_title: "Booster Box Yu-Gi-Oh! Quarter Century Art Collection OCG Japonês (15 Boosters)"
+    original_title: "Yu-Gi-Oh! OCG Quarter Century Art Collection Booster Box 15 Packs Japonês Konami"
+    game: "yugioh"
+    language: "jp"
+    product_type: "booster_box"
+    booster_count: 15
+    current_price: 359.90
+    old_price: 469.90
+    url: "https://shopee.com.br/search?keyword=yugioh%20quarter%20century%20art%20collection%20box"
+    seller_name: "Meruru"
+    is_preferred: true
+    rating: 4.9
+    sales: 145
+
+  - external_id: "CUR-OP-OP09-EN"
+    store_name: "Mercado Livre"
+    shipping_badge: "Full"
+    clean_title: "Booster Box One Piece Card Game: Emperors in the New World OP-09 Inglês (24 Boosters)"
+    original_title: "One Piece Card Game Emperors in the New World OP09 Booster Box 24 Boosters English Bandai"
+    game: "onepiece"
+    language: "en"
+    product_type: "booster_box"
+    booster_count: 24
+    current_price: 689.90
+    old_price: 899.90
+    url: "https://lista.mercadolivre.com.br/one-piece-card-game-op09-booster-box"
+    seller_name: "Epic Game"
+    power_seller_status: "platinum"
+    reputation_level: "5_green"
+    is_fulfillment: true
+
+  - external_id: "CUR-OP-OP10-JP"
+    store_name: "Shopee"
+    shipping_badge: "Indicado"
+    clean_title: "Booster Box One Piece Card Game: Royal Blood OP-10 Japonês (24 Boosters)"
+    original_title: "One Piece Card Game OP-10 Royal Blood Booster Box 24 Packs Japonês Bandai"
+    game: "onepiece"
+    language: "jp"
+    product_type: "booster_box"
+    booster_count: 24
+    current_price: 349.90
+    old_price: 459.90
+    url: "https://shopee.com.br/search?keyword=one%20piece%20op10%20royal%20blood%20booster%20box"
+    seller_name: "Playground Games"
+    is_preferred: true
+    rating: 4.9
+    sales: 210
+
+  - external_id: "CUR-OP-ST21-EN"
+    store_name: "Mercado Livre"
+    shipping_badge: "Full"
+    clean_title: "Starter Deck One Piece Card Game: Gear 5 EX ST-21 Inglês (50 Cartas)"
+    original_title: "One Piece Card Game Starter Deck EX Gear 5 ST-21 English Bandai 50 Cartas Lacrado"
+    game: "onepiece"
+    language: "en"
+    product_type: "deck"
+    booster_count: 50
+    current_price: 119.90
+    old_price: 159.90
+    url: "https://lista.mercadolivre.com.br/starter-deck-one-piece-st21"
+    seller_name: "CHQ Games"
+    power_seller_status: "gold"
+    reputation_level: "5_green"
+    is_fulfillment: true
+
+  - external_id: "CUR-ACC-DS-MATTE"
+    store_name: "Mercado Livre"
+    shipping_badge: "Full"
+    clean_title: "Sleeves Dragon Shield Matte Black — Tamanho Padrão (100 Sleeves)"
+    original_title: "Dragon Shield Matte Black Standard Size 100 Card Sleeves Protetores Pokemon Magic"
+    game: "accessories"
+    language: "en"
+    product_type: "accessory"
+    booster_count: 100
+    current_price: 74.90
+    old_price: 99.90
+    url: "https://lista.mercadolivre.com.br/sleeves-dragon-shield-matte-black-100"
+    seller_name: "Bazar de Bagdá"
+    power_seller_status: "platinum"
+    reputation_level: "5_green"
+    is_fulfillment: true
+
+  - external_id: "CUR-ACC-UG-BOULDER"
+    store_name: "Shopee"
+    shipping_badge: "Indicado"
+    clean_title: "Deck Box Ultimate Guard Boulder 100+ Onyx (100 Cartas)"
+    original_title: "Ultimate Guard Boulder 100+ Deck Case Onyx Porta Deck Pokemon Magic"
+    game: "accessories"
+    language: "en"
+    product_type: "accessory"
+    booster_count: 100
+    current_price: 99.90
+    old_price: 129.90
+    url: "https://shopee.com.br/search?keyword=ultimate%20guard%20boulder%20100"
+    seller_name: "Dragon Shield Brasil"
+    is_preferred: true
+    rating: 4.9
+    sales: 410
